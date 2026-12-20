@@ -1,0 +1,56 @@
+{
+  "name": "repo-forge",
+  "displayName": "Repo Forge",
+  "description": "Create GitHub repositories from the VS Code sidebar, with AI-powered names, READMEs, .gitignore and license picks.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["SCM Providers", "Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "repoForge", "title": "Repo Forge", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "repoForge": [
+        { "type": "webview", "id": "repoForge.sidebar", "name": "New Repository" }
+      ]
+    },
+    "commands": [
+      { "command": "repoForge.newRepo", "title": "Repo Forge: New Repository" },
+      { "command": "repoForge.setApiKey", "title": "Repo Forge: Set Anthropic API Key" },
+      { "command": "repoForge.clearApiKey", "title": "Repo Forge: Remove Anthropic API Key" }
+    ],
+    "configuration": {
+      "title": "Repo Forge",
+      "properties": {
+        "repoForge.model": {
+          "type": "string",
+          "default": "claude-sonnet-5-5",
+          "description": "Claude model used for AI features."
+        },
+        "repoForge.defaultVisibility": {
+          "type": "string",
+          "enum": ["private", "public"],
+          "default": "private",
+          "description": "Visibility pre-selected in the form."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "package": "vsce package --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
